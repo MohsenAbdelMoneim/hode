@@ -1,144 +1,251 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NØVÊ – Home</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<style>
-body { background: #0b0b0b; color: white; font-family: Arial, sans-serif; }
-.glow-btn { background: linear-gradient(90deg,#7c3aed,#9333ea); padding: 12px 28px; border-radius: 999px; font-weight: 600; transition: .4s; }
-.glow-btn:hover { box-shadow: 0 0 25px rgba(147,51,234,.8); transform: translateY(-3px); }
-.card-hover { transition: .4s; }
-.card-hover:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(147,51,234,.3); }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØVÊ Style | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap');
+        
+        body { 
+            background: #050505; 
+            color: white; 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 20% 30%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(147, 51, 234, 0.15) 0%, transparent 50%);
+        }
+
+        .glow-btn {
+            background: linear-gradient(90deg, #7c3aed, #9333ea);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glow-btn:hover {
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .nav-link {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(0, 0, 0, 0.5);
+            transition: 0.3s;
+        }
+        .nav-link:hover, .nav-link.active { color: rgb(221, 135, 135); }
+
+        .bento-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2rem;
+            transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .bento-card:hover img { transform: scale(1.05); }
+        .bento-card .overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+        }
+        #menuBtn{
+          color: black;
+        }
+        ul span{
+          color: black;
+        }
+         .nav-custom {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .nav-link {
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #94a3b8;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+        }
+
+        /* Mobile Menu */
+        #mobileMenu.active { transform: translateX(0); }
+        #mobileMenu { 
+            transform: translateX(100%); 
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at center, #1e1b4b 0%, #020202 70%);
+        }
+
+        .glow-btn {
+            background: linear-gradient(90deg, #7c3aed, #9333ea);
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+            transition: 0.4s;
+        }
+        .glow-btn:hover { transform: translateY(-3px); box-shadow: 0 0 30px rgba(124, 58, 237, 0.5); }
+    </style>
 </head>
-<body>
+<body class="hero-gradient min-h-screen">
 
-<!-- NAVBAR -->
-<nav class="fixed w-full top-0 z-50 bg-black/80 backdrop-blur-md">
-  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-    <a href="Home.html" class="text-3xl font-bold tracking-widest">NØVÊ<span class="text-purple-400 ml-2">Style</span></a>
-    <ul class="hidden md:flex gap-6 text-sm uppercase tracking-wide">
-        <li><a href="Home.html" class="hover:text-purple-400">Home</a></li>
-      <li><a href="Men Page.html" class="hover:text-purple-400">Men</a></li>
-      <li><a href="Women Page.html" class="hover:text-purple-400">Women</a></li>
-      <li><a href="gift.html" class="hover:text-purple-400">Gifts</a></li>
-      <li><a href="Custom Page.html" class="hover:text-purple-400">Custom Page</a></li>
-      <li><a href="CustomPersonalize.html" class="hover:text-purple-400">CustomPersonalize</a></li>
-      <li><a href="Gift Page.html" class="hover:text-purple-400">Gift Boxes
-</a></li>
-      <li><a href="Story Page.html" class="hover:text-purple-400">Gift Page</a></li>
-      <li><a href="basket.html" class="hover:text-purple-400">Basket</a></li>
+<nav class="fixed w-full top-0 z-[1000] nav-custom">
+    <div class="max-w-[1400px] mx-auto px-6 py-5 flex justify-between items-center">
+        <a href="Home.html" class="text-2xl font-black tracking-[0.3em] uppercase">
+            NØVÊ<span class="text-purple-500">Style</span>
+        </a>
 
+        <ul class="hidden xl:flex items-center gap-6">
+            <li><a href="Home.html" class="nav-link active">Home</a></li>
+            <li><a href="Men Page.html" class="nav-link">Men</a></li>
+            <li><a href="Women Page.html" class="nav-link">Women</a></li>
+            <li><a href="gift.html" class="nav-link">Gifts</a></li>
+            <li><a href="Gift Page.html" class="nav-link">Boxes</a></li>
+            <li><a href="Custom Page.html" class="nav-link">Custom</a></li>
+            <li><a href="CustomPersonalize.html" class="nav-link">Personalize</a></li>
+            <li><a href="Story Page.html" class="nav-link">Story</a></li>
+            <li>
+                <a href="basket.html" class="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-full border border-purple-500/30">
+                    <span class="text-[9px] font-black uppercase tracking-widest">Basket</span>
+                    <span id="navCartCount" class="bg-purple-600 text-[9px] px-2 py-0.5 rounded-full">0</span>
+                </a>
+            </li>
+        </ul>
 
-    </ul>
-    <button id="menuBtn" class="md:hidden text-3xl">☰</button>
-  </div>
-  <div id="mobileMenu" class="hidden bg-black/95 px-6 pb-6">
-    <ul class="flex flex-col gap-4 text-sm uppercase">
-      <li><a href="Home.html">Home</a></li>
-      <li><a href="Men Page.html">Men</a></li>
-      <li><a href="Women Page.html">Women</a></li>
-      <li><a href="gift.html">Gifts</a></li>
-      <li><a href="Custom Page.html">Custom</a></li>
-      <li><a href="basket.html">Basket</a></li>
-       <li><a href="CustomPersonalize.html">CustomPersonalize</a></li>
+        <button id="menuBtn" class="xl:hidden flex flex-col gap-1.5 p-2">
+            <span class="w-6 h-0.5 bg-white"></span>
+            <span class="w-6 h-0.5 bg-purple-500"></span>
+            <span class="w-6 h-0.5 bg-white"></span>
+        </button>
+    </div>
 
-    </ul>
-  </div>
+    <div id="mobileMenu" class="fixed inset-0 bg-black z-[1100] flex flex-col p-10 xl:hidden">
+        <div class="flex justify-between items-center mb-16">
+            <span class="text-xl font-black tracking-widest uppercase">Menu</span>
+            <button id="closeBtn" class="text-4xl font-light">✕</button>
+        </div>
+        <div class="flex flex-col gap-6">
+            <a href="Home.html" class="text-3xl font-black uppercase tracking-tighter text-purple-500">Home</a>
+            <a href="Men Page.html" class="text-3xl font-black uppercase tracking-tighter">Men</a>
+            <a href="Women Page.html" class="text-3xl font-black uppercase tracking-tighter">Women</a>
+            <a href="gift.html" class="text-3xl font-black uppercase tracking-tighter">Gifts</a>
+            <a href="Gift Page.html" class="text-3xl font-black uppercase tracking-tighter">Boxes</a>
+            <a href="Custom Page.html" class="text-3xl font-black uppercase tracking-tighter">Custom</a>
+            <a href="CustomPersonalize.html" class="text-3xl font-black uppercase tracking-tighter">Personalize</a>
+            <a href="Story Page.html" class="text-3xl font-black uppercase tracking-tighter">Story</a>
+            <a href="basket.html" class="text-3xl font-black uppercase tracking-tighter text-gray-500">Basket (<span id="mobCartCount">0</span>)</a>
+        </div>
+    </div>
 </nav>
-<div class="h-24"></div> <!-- spacer -->
 
-<!-- HERO SECTION -->
-<section class="min-h-[60vh] flex items-center">
-  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
 
-    <div>
-      <h1 class="text-5xl md:text-6xl font-extrabold mb-6">
-        Welcome to <span class="text-purple-400">NØVÊ Style</span>
-      </h1>
-      <p class="text-gray-300 text-lg md:text-xl mb-8 leading-relaxed">
-        اكتشف أحدث صيحات الملابس والهدايا، وخصص منتجاتك كما تريد!
-      </p>
-      <div class="flex gap-4 flex-wrap">
-        <a href="Men Page.html" class="glow-btn">Shop Men</a>
-        <a href="Women Page.html" class="glow-btn">Shop Women</a>
-        <a href="Gift Page.html" class="glow-btn">Gift Boxes</a>
-        <a href="Custom Page.html" class="glow-btn">Customize</a>
-        <a href="basket.html" class="glow-btn">Basket</a>
-      <a href="CustomPersonalize.html" class="glow-btn">CustomPersonalize</a>
-            <a href="Story Page.html" class="glow-btn">Story Page</a>
-
-      </div>
+<section class="pt-40 pb-20 px-6">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+        <div data-aos="fade-right">
+            <span class="text-purple-500 font-bold tracking-[0.4em] text-xs uppercase mb-4 block">New Season 2026</span>
+            <h1 class="text-6xl md:text-8xl font-black mb-6 leading-none tracking-tighter">
+                UNLEASH <br> <span class="italic font-light text-gray-500">YOUR</span> STYLE.
+            </h1>
+            <p class="text-gray-400 text-lg mb-10 max-w-lg leading-relaxed">
+                أكثر من مجرد ملابس؛ هي تعبير عن هويتك. اكتشف التشكيلة الجديدة أو صمم قطعتك الفريدة الآن.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="Men Page.html" class="glow-btn px-10 py-4 rounded-full font-bold uppercase text-xs tracking-widest">Shop Collection</a>
+                <a href="Custom Page.html" class="bg-white/5 border border-white/10 px-10 py-4 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-white/10 transition">Customize Now</a>
+            </div>
+        </div>
+        <div class="relative" data-aos="zoom-in">
+            <div class="absolute -inset-4 bg-purple-500/20 blur-3xl rounded-full"></div>
+            <img src="./img/0df31358-c64a-4401-b5ee-9349a9c24535.jpg" class="relative w-full rounded-[3rem] shadow-2xl">
+        </div>
     </div>
-
-    <div class="flex justify-center">
-      <img src="WhatsApp Image 2026-01-04 at 9.21.21 PM.jpeg" 
-           class="w-[300px] md:w-[450px] lg:w-[500px] rounded-xl shadow-lg">
-    </div>
-
-  </div>
 </section>
 
-<!-- FEATURED COLLECTIONS -->
-<section class="py-24 max-w-7xl mx-auto px-6">
-  <h2 class="text-4xl text-center mb-16">Shop Collections</h2>
-
-  <div class="grid gap-6 md:grid-cols-3 md:grid-rows-2">
-
-    <!-- Large Image -->
-    <div class="md:row-span-2 md:col-span-2 relative rounded-2xl overflow-hidden">
-      <img src="0df31358-c64a-4401-b5ee-9349a9c24535.jpg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
-      <div class="absolute bottom-0 left-0 w-full bg-black/50 p-4 flex justify-between items-center">
-        <h3 class="text-xl font-bold text-white">Hoodies</h3>
-        <button onclick="addToBasket('Hoodies', 500)" class="bg-purple-600 px-3 py-1 rounded hover:bg-purple-500 transition">Add to Basket</button>
-      </div>
+<section class="py-32 max-w-7xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+        <h2 class="text-4xl font-black uppercase tracking-tighter">Featured <br> <span class="text-purple-500">Categories</span></h2>
+        <p class="text-gray-500 max-w-xs text-sm">اخترنا لك الأفضل من بين مجموعاتنا الحصرية لهذا الموسم.</p>
     </div>
 
-    <!-- Small Image 1 -->
-    <div class="relative rounded-2xl overflow-hidden">
-      <img src="pexels-pixabay-269887.jpg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
-      <div class="absolute bottom-0 left-0 w-full bg-black/50 p-4 flex justify-between items-center">
-        <h3 class="text-lg font-bold text-white">Gift Boxes</h3>
-        <button onclick="addToBasket('Gift Boxes', 300)" class="bg-purple-600 px-3 py-1 rounded hover:bg-purple-500 transition">Add to Basket</button>
-      </div>
-    </div>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-[800px] md:h-[600px]">
+        <div class="md:col-span-8 bento-card" data-aos="fade-up">
+            <img src="./img/car.jpg" class="w-full h-full object-cover transition duration-700">
+            <div class="overlay absolute inset-0 flex flex-col justify-end p-10">
+                <h3 class="text-3xl font-black mb-2 uppercase italic">Premium Hoodies</h3>
+                <p class="text-gray-300 text-sm mb-6">خامات عالية الجودة لراحة تدوم.</p>
+                <button onclick="addToBasket('Oversized Hoodie', 550, '0df31358-c64a-4401-b5ee-9349a9c24535.jpg')" 
+                        class="bg-white text-black font-black py-3 px-8 rounded-full text-[10px] uppercase w-max hover:bg-purple-500 hover:text-white transition">Add to Basket</button>
+            </div>
+        </div>
 
-    <!-- Small Image 2 -->
-    <div class="relative rounded-2xl overflow-hidden">
-      <img src="images.jpg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
-      <div class="absolute bottom-0 left-0 w-full bg-black/50 p-4 flex justify-between items-center">
-        <h3 class="text-lg font-bold text-white">Custom Print</h3>
-        <button onclick="addToBasket('Custom Print', 400)" class="bg-purple-600 px-3 py-1 rounded hover:bg-purple-500 transition">Add to Basket</button>
-      </div>
-    </div>
+        <div class="md:col-span-4 bento-card" data-aos="fade-up" data-aos-delay="100">
+            <img src="./img/pexels-pixabay-269887.jpg" class="w-full h-full object-cover transition duration-700">
+            <div class="overlay absolute inset-0 flex flex-col justify-end p-8">
+                <h3 class="text-xl font-bold mb-4 uppercase">Gift Boxes</h3>
+                <a href="gift.html" class="text-purple-400 font-bold text-[10px] uppercase tracking-widest hover:text-white transition">View All →</a>
+            </div>
+        </div>
 
-  </div>
+        <div class="md:col-span-4 bento-card" data-aos="fade-up" data-aos-delay="200">
+            <img src="./img/boc.jpg" class="w-full h-full object-cover transition duration-700">
+            <div class="overlay absolute inset-0 flex flex-col justify-end p-8">
+                <h3 class="text-xl font-bold mb-4 uppercase">Custom Prints</h3>
+                <a href="Custom Page.html" class="text-purple-400 font-bold text-[10px] uppercase tracking-widest hover:text-white transition">Start Designing →</a>
+            </div>
+        </div>
+
+        <div class="md:col-span-8 bento-card bg-purple-900/20 flex items-center justify-center border border-white/5" data-aos="fade-up" data-aos-delay="300">
+            <div class="text-center p-10">
+                <h3 class="text-2xl font-black mb-4 uppercase tracking-[0.3em]">NØVÊ Lifestyle</h3>
+                <div class="flex gap-4 justify-center">
+                    <a href="Men Page.html" class="text-xs font-bold underline underline-offset-8">Shop Men</a>
+                    <a href="Women Page.html" class="text-xs font-bold underline underline-offset-8">Shop Women</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
-<!-- FOOTER -->
-<footer class="py-8 text-center text-gray-500 text-sm">
-  © 2026 NØVÊ – All Rights Reserved
+<footer class="py-20 border-t border-white/5 text-center">
+    <div class="text-2xl font-black tracking-[0.5em] mb-8">NØVÊ</div>
+    <p class="text-gray-600 text-[10px] uppercase tracking-[0.2em]">© 2026 NØVÊ – Made by Mohsen Abdel Moneim</p>
 </footer>
 
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-const menuBtn = document.getElementById("menuBtn");
-const mobileMenu = document.getElementById("mobileMenu");
-menuBtn.onclick = function() { mobileMenu.classList.toggle("hidden"); };
+    AOS.init({ duration: 1000, once: true });
 
-// GLOBAL ADD TO BASKET FUNCTION
-function addToBasket(name, price) {
-  let basket = JSON.parse(localStorage.getItem("basket")) || [];
-  const existing = basket.find(i => i.name === name);
-  if (existing) {
-    existing.quantity += 1;
-  } else {
-    basket.push({name, price, quantity: 1});
-  }
-  localStorage.setItem("basket", JSON.stringify(basket));
-  alert(name + " تم إضافته للسلة ✅");
-}
+    // نظام السلة الموحد
+    function updateCartUI() {
+        const basket = JSON.parse(localStorage.getItem("basket") || "[]");
+        document.getElementById("cartCount").textContent = basket.length;
+    }
+
+    function addToBasket(name, price, image) {
+        let basket = JSON.parse(localStorage.getItem("basket")) || [];
+        basket.push({name, price, image, quantity: 1});
+        localStorage.setItem("basket", JSON.stringify(basket));
+        updateCartUI();
+        
+        // Custom Alert
+        alert("تمت إضافة " + name + " لسلتك!");
+    }
+
+    // تحديث السلة عند التحميل
+    updateCartUI();
 </script>
 
 </body>

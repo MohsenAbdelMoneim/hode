@@ -1,122 +1,160 @@
 <!DOCTYPE html>
-<html lang="ar">
-
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NØVÊ – Gifts</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <style>
-    body { background: #0b0b0b; color: white; font-family: Arial, sans-serif; }
-    .glow-btn { background: linear-gradient(90deg,#7c3aed,#9333ea); padding: 14px 36px; border-radius: 999px; font-weight: 600; transition: .4s; }
-    .glow-btn:hover { box-shadow: 0 0 30px rgba(147,51,234,.8); transform: translateY(-3px); }
-    .card-hover { transition: .4s; }
-    .card-hover:hover { transform: translateY(-10px); box-shadow: 0 25px 50px rgba(255,255,255,.08); }
-    .section-bg { position: relative; }
-    .section-bg::before { content: ""; position: absolute; top: -50px; left: -50px; width: 400px; height: 400px; background: linear-gradient(135deg,#9333ea,#7c3aed); filter: blur(150px); z-index: 0; }
-    .section-bg::after { content: ""; position: absolute; bottom: -50px; right: -50px; width: 400px; height: 400px; background: linear-gradient(135deg,#7c3aed,#9333ea); filter: blur(150px); z-index: 0; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØVÊ | Gifts & Accessories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap');
+        
+        body { 
+            background: #050505; 
+            color: white; 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-image: radial-gradient(circle at top right, #1e1b4b, transparent), radial-gradient(circle at bottom left, #2e1065, transparent);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Mobile Menu */
+        #mobileMenu.active { transform: translateX(0); opacity: 1; }
+        #mobileMenu { transform: translateX(100%); opacity: 0; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        .product-card {
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .product-card:hover {
+            transform: scale(1.05);
+            border-color: #a855f7;
+        }
+
+        .glow-btn {
+            background: linear-gradient(90deg, #7c3aed, #9333ea);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
+        }
+    </style>
 </head>
+<body class="min-h-screen">
 
-<body>
-  
-<nav class="fixed w-full top-0 z-50 bg-black/80 backdrop-blur-md">
-  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-    <a href="Home.html" class="text-3xl font-bold tracking-widest">NØVÊ<span class="text-purple-400 ml-2">Style</span></a>
-    <ul class="hidden md:flex gap-6 text-sm uppercase tracking-wide">
-          <li><a href="Home.html" class="hover:text-purple-400">Home</a></li>
-      <li><a href="Men Page.html" class="hover:text-purple-400">Men</a></li>
-      <li><a href="Women Page.html" class="hover:text-purple-400">Women</a></li>
-      <li><a href="gift.html" class="hover:text-purple-400">Gifts</a></li>
-      <li><a href="Custom Page.html" class="hover:text-purple-400">Custom Page</a></li>
-      <li><a href="CustomPersonalize.html" class="hover:text-purple-400">CustomPersonalize</a></li>
-      <li><a href="Gift Page.html" class="hover:text-purple-400">Gift Boxes
-</a></li>
-      <li><a href="Story Page.html" class="hover:text-purple-400">Gift Page</a></li>
-      <li><a href="basket.html" class="hover:text-purple-400">Basket</a></li>
+<nav class="fixed w-full top-0 z-[100] glass">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center text-right">
+        <a href="Home.html" class="text-2xl font-black tracking-[0.3em] uppercase transition-transform hover:scale-105">
+            NØVÊ<span class="text-purple-500">Style</span>
+        </a>
 
+        <ul class="hidden xl:flex items-center gap-4">
+            <li><a href="Home.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Home</a></li>
+            <li><a href="Men Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Men</a></li>
+            <li><a href="Women Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Women</a></li>
+            <li><a href="gift.html" class="text-[9px] font-black uppercase tracking-widest text-white border-b border-purple-500">Gifts</a></li>
+            <li><a href="Gift Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Boxes</a></li>
+            <li><a href="Custom Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Custom</a></li>
+            <li><a href="CustomPersonalize.html" class="text-[9px] font-black uppercase tracking-widest text-purple-400 hover:text-white transition">Personalize</a></li>
+            <li><a href="Story Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Story</a></li>
+            <li>
+                <a href="basket.html" class="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-full border border-purple-500/30">
+                    <span class="text-[9px] font-black uppercase tracking-widest">Basket</span>
+                    <span id="navCartCount" class="bg-purple-600 text-white text-[9px] px-2 py-0.5 rounded-full">0</span>
+                </a>
+            </li>
+        </ul>
 
-    </ul>
-    <button id="menuBtn" class="md:hidden text-3xl">☰</button>
-  </div>
-  <div id="mobileMenu" class="hidden bg-black/95 px-6 pb-6">
-    <ul class="flex flex-col gap-4 text-sm uppercase">
-      <li><a href="Home.html">Home</a></li>
-      <li><a href="Men Page.html">Men</a></li>
-      <li><a href="Women Page.html">Women</a></li>
-      <li><a href="gift.html">Gifts</a></li>
-      <li><a href="Custom Page.html">Custom</a></li>
-      <li><a href="basket.html">Basket</a></li>
-       <li><a href="CustomPersonalize.html">CustomPersonalize</a></li>
+        <button id="menuBtn" class="xl:hidden text-2xl">☰</button>
+    </div>
 
-    </ul>
-  </div>
+    <div id="mobileMenu" class="fixed inset-0 bg-black/98 z-[110] flex flex-col items-center justify-center gap-6 xl:hidden">
+        <button id="closeBtn" class="absolute top-8 right-8 text-3xl font-light">✕</button>
+        <a href="Home.html" class="text-xl font-black uppercase">Home</a>
+        <a href="Men Page.html" class="text-xl font-black uppercase">Men</a>
+        <a href="Women Page.html" class="text-xl font-black uppercase">Women</a>
+        <a href="gift.html" class="text-xl font-black uppercase text-purple-500">Gifts</a>
+        <a href="Gift Page.html" class="text-xl font-black uppercase">Boxes</a>
+        <a href="Custom Page.html" class="text-xl font-black uppercase">Custom</a>
+        <a href="CustomPersonalize.html" class="text-xl font-black uppercase text-purple-400">Personalize</a>
+        <a href="Story Page.html" class="text-xl font-black uppercase">Story</a>
+        <a href="basket.html" class="glow-btn px-10 py-4 rounded-full font-bold uppercase text-xs mt-4">Basket</a>
+    </div>
 </nav>
-<div class="h-24"></div>
-  <div class="h-24"></div> <!-- spacer -->
 
-  <!-- HERO -->
-  <section class="min-h-[60vh] flex items-center section-bg">
-    <div class="relative z-10 max-w-7xl mx-auto px-6 text-center" data-aos="fade-up">
-      <h1 class="text-6xl md:text-7xl font-extrabold mb-6">Gifts <span class="text-purple-400">Collection</span></h1>
-      <p class="text-gray-300 text-lg md:text-2xl mb-8 leading-relaxed">
-        اكتشف تشكيلتنا المميزة من الهدايا لكل مناسبة، لتعبّر عن شخصيتك وأسلوبك.
-      </p>
-      <a href="#collections" class="glow-btn text-lg inline-block">Shop Gifts</a>
+<main class="max-w-7xl mx-auto px-6 pt-32 pb-20">
+    <div class="mb-16">
+        <h1 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-2">Unique <span class="text-purple-500 italic">Gifts.</span></h1>
+        <p class="text-gray-500 uppercase tracking-[0.2em] text-[10px]">Small details, big impact.</p>
     </div>
-  </section>
 
-  <!-- GIFTS COLLECTION -->
-  <section id="collections" class="py-24 max-w-7xl mx-auto px-6">
-    <div class="grid md:grid-cols-3 gap-10">
-      <!-- Gift 1 -->
-      <div class="bg-white/5 p-6 rounded-2xl text-center card-hover" data-aos="fade-up">
-        <img src="1.jpg" class="mx-auto w-full h-64 object-cover rounded-xl mb-4">
-        <h3 class="text-xl font-semibold mb-2">Gift Box 1</h3>
-        <p class="text-gray-400">صندوق هدايا فخم يحتوي على مجموعة منتجات مميزة.</p>
-        <button class="glow-btn mt-4 w-full add-to-basket" data-name="Gift Box 1" data-price="500">Add to Basket</button>
-      </div>
-      <!-- Gift 2 -->
-      <div class="bg-white/5 p-6 rounded-2xl text-center card-hover" data-aos="fade-up" data-aos-delay="100">
-        <img src="2.jpg" class="mx-auto w-full h-64 object-cover rounded-xl mb-4">
-        <h3 class="text-xl font-semibold mb-2">Gift Box 2</h3>
-        <p class="text-gray-400">هدية مثالية للأصدقاء أو العائلة في أي مناسبة.</p>
-        <button class="glow-btn mt-4 w-full add-to-basket" data-name="Gift Box 2" data-price="450">Add to Basket</button>
-      </div>
-      <!-- Gift 3 -->
-      <div class="bg-white/5 p-6 rounded-2xl text-center card-hover" data-aos="fade-up" data-aos-delay="200">
-        <img src="3.jpg" class="mx-auto w-full h-64 object-cover rounded-xl mb-4">
-        <h3 class="text-xl font-semibold mb-2">Gift Box 3</h3>
-        <p class="text-gray-400">صندوق هدايا أنيق وراقي لأي مناسبة خاصة.</p>
-        <button class="glow-btn mt-4 w-full add-to-basket" data-name="Gift Box 3" data-price="600">Add to Basket</button>
-      </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        
+        <div class="product-card glass p-4 rounded-3xl" data-aos="fade-up">
+            <div class="aspect-square rounded-2xl overflow-hidden mb-4">
+                <img src="./img/g.jpg" class="w-full h-full object-cover" alt="Wallet">
+            </div>
+            <h3 class="text-sm font-bold uppercase tracking-widest mb-1">NØVÊ Wallet</h3>
+            <p class="text-purple-500 font-black text-xs mb-4">250 EGP</p>
+            <button class="w-full py-3 bg-white/5 hover:bg-purple-600 rounded-xl text-[8px] font-black uppercase tracking-widest transition add-to-cart"
+                    data-name="NØVÊ Wallet" data-price="250">Add To Basket</button>
+        </div>
+
+        <div class="product-card glass p-4 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
+            <div class="aspect-square rounded-2xl overflow-hidden mb-4">
+                <img src="./img/gi.jpg" class="w-full h-full object-cover" alt="Cap">
+            </div>
+            <h3 class="text-sm font-bold uppercase tracking-widest mb-1">Elite Cap</h3>
+            <p class="text-purple-500 font-black text-xs mb-4">350 EGP</p>
+            <button class="w-full py-3 bg-white/5 hover:bg-purple-600 rounded-xl text-[8px] font-black uppercase tracking-widest transition add-to-cart"
+                    data-name="Elite Cap" data-price="350">Add To Basket</button>
+        </div>
+
+        <div class="product-card glass p-4 rounded-3xl" data-aos="fade-up" data-aos-delay="200">
+            <div class="aspect-square rounded-2xl overflow-hidden mb-4">
+                <img src="./img/go.jpg" class="w-full h-full object-cover" alt="Keychain">
+            </div>
+            <h3 class="text-sm font-bold uppercase tracking-widest mb-1">Leather Keychain</h3>
+            <p class="text-purple-500 font-black text-xs mb-4">150 EGP</p>
+            <button class="w-full py-3 bg-white/5 hover:bg-purple-600 rounded-xl text-[8px] font-black uppercase tracking-widest transition add-to-cart"
+                    data-name="Leather Keychain" data-price="150">Add To Basket</button>
+        </div>
+
     </div>
-  </section>
+</main>
 
-  <!-- FOOTER -->
-  <footer class="py-8 text-center text-gray-500 text-sm"> © 2026 NØVÊ – All Rights Reserved </footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ once: true });
 
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>
-    AOS.init({ once:true, duration:900 });
+    // Menu Logic
+    const menuBtn = document.getElementById('menuBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.onclick = () => mobileMenu.classList.add('active');
+    closeBtn.onclick = () => mobileMenu.classList.remove('active');
 
-    const menuBtn = document.getElementById("menuBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    menuBtn.onclick = () => { mobileMenu.classList.toggle("hidden"); };
+    // Cart Sync
+    function updateCartUI() {
+        const basket = JSON.parse(localStorage.getItem("basket") || "[]");
+        document.getElementById("navCartCount").textContent = basket.length;
+    }
 
-    // Add to Basket functionality
-    document.querySelectorAll(".add-to-basket").forEach(btn => {
-      btn.addEventListener("click", function () {
-        const name = this.dataset.name;
-        const price = parseInt(this.dataset.price);
-        let basket = JSON.parse(localStorage.getItem("basket") || "[]");
-
-        basket.push({ name, price, quantity: 1 });
-        localStorage.setItem("basket", JSON.stringify(basket));
-        alert(`${name} تم إضافته إلى السلة بسعر ${price} ج.م`);
-      });
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.onclick = function() {
+            const name = this.dataset.name;
+            const price = parseInt(this.dataset.price);
+            let basket = JSON.parse(localStorage.getItem("basket") || "[]");
+            basket.push({ name, price, quantity: 1, image: 'gift-item.jpg' });
+            localStorage.setItem("basket", JSON.stringify(basket));
+            updateCartUI();
+            alert("Added!");
+        }
     });
-  </script>
+
+    updateCartUI();
+</script>
 </body>
 </html>

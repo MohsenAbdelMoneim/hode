@@ -1,136 +1,160 @@
 <!DOCTYPE html>
-<html lang="ar">
-
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NØVÊ – Women Collection</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <style>
-    body { background: #0b0b0b; color: white; font-family: Arial, sans-serif; }
-    .glow-btn { background: linear-gradient(90deg, #7c3aed, #9333ea); padding: 12px 28px; border-radius: 999px; font-weight: 600; transition: .4s; }
-    .glow-btn:hover { box-shadow: 0 0 25px rgba(147, 51, 234, .8); transform: translateY(-3px); }
-    .floating-img { animation: float 6s ease-in-out infinite; }
-    @keyframes float { 0% { transform: translateY(0) } 50% { transform: translateY(-20px) } 100% { transform: translateY(0) } }
-    .card-hover { transition: .4s; }
-    .card-hover:hover { transform: translateY(-10px); box-shadow: 0 25px 50px rgba(255, 255, 255, .08); }
-    .section-bg { position: relative; }
-    .section-bg::before { content: ""; position: absolute; top: -50px; left: -50px; width: 400px; height: 400px; background: linear-gradient(135deg, #9333ea, #7c3aed); filter: blur(150px); z-index: 0; }
-    .section-bg::after { content: ""; position: absolute; bottom: -50px; right: -50px; width: 400px; height: 400px; background: linear-gradient(135deg, #7c3aed, #9333ea); filter: blur(150px); z-index: 0; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØVÊ | Women Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap');
+        
+        body { 
+            background: #050505; 
+            color: white; 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-image: radial-gradient(circle at top right, #312e81, transparent), radial-gradient(circle at bottom left, #4c1d95, transparent);
+            background-attachment: fixed;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Mobile Menu Animation */
+        #mobileMenu.active { transform: translateX(0); opacity: 1; }
+        #mobileMenu { transform: translateX(100%); opacity: 0; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        .product-card { transition: 0.4s; }
+        .product-card:hover .img-zoom { transform: scale(1.08); }
+
+        .add-cart-btn {
+            background: white;
+            color: black;
+            transition: 0.3s;
+        }
+        .add-cart-btn:hover {
+            background: #a855f7;
+            color: white;
+        }
+    </style>
 </head>
+<body class="min-h-screen">
 
-<body>
-  
-<nav class="fixed w-full top-0 z-50 bg-black/80 backdrop-blur-md">
-  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-    <a href="Home.html" class="text-3xl font-bold tracking-widest">NØVÊ<span class="text-purple-400 ml-2">Style</span></a>
-    <ul class="hidden md:flex gap-6 text-sm uppercase tracking-wide">
-          <li><a href="Home.html" class="hover:text-purple-400">Home</a></li>
-      <li><a href="Men Page.html" class="hover:text-purple-400">Men</a></li>
-      <li><a href="Women Page.html" class="hover:text-purple-400">Women</a></li>
-      <li><a href="gift.html" class="hover:text-purple-400">Gifts</a></li>
-      <li><a href="Custom Page.html" class="hover:text-purple-400">Custom Page</a></li>
-      <li><a href="CustomPersonalize.html" class="hover:text-purple-400">CustomPersonalize</a></li>
-      <li><a href="Gift Page.html" class="hover:text-purple-400">Gift Boxes
-</a></li>
-      <li><a href="Story Page.html" class="hover:text-purple-400">Gift Page</a></li>
-      <li><a href="basket.html" class="hover:text-purple-400">Basket</a></li>
+<nav class="fixed w-full top-0 z-[100] glass">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center text-right">
+        <a href="Home.html" class="text-2xl font-black tracking-[0.3em] uppercase">NØVÊ<span class="text-purple-500">Style</span></a>
 
+        <ul class="hidden xl:flex items-center gap-4">
+            <li><a href="Home.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Home</a></li>
+            <li><a href="Men Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Men</a></li>
+            <li><a href="Women Page.html" class="text-[9px] font-black uppercase tracking-widest text-white border-b border-purple-500">Women</a></li>
+            <li><a href="gift.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Gifts</a></li>
+            <li><a href="Gift Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Boxes</a></li>
+            <li><a href="Custom Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Custom</a></li>
+            <li><a href="CustomPersonalize.html" class="text-[9px] font-black uppercase tracking-widest text-purple-400 hover:text-white transition">Personalize</a></li>
+            <li><a href="Story Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Story</a></li>
+            <li>
+                <a href="basket.html" class="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-full border border-purple-500/30">
+                    <span class="text-[9px] font-black uppercase tracking-widest">Basket</span>
+                    <span id="navCartCount" class="bg-purple-600 text-white text-[9px] px-2 py-0.5 rounded-full">0</span>
+                </a>
+            </li>
+        </ul>
+        <button id="menuBtn" class="xl:hidden text-2xl">☰</button>
+    </div>
 
-    </ul>
-    <button id="menuBtn" class="md:hidden text-3xl">☰</button>
-  </div>
-  <div id="mobileMenu" class="hidden bg-black/95 px-6 pb-6">
-    <ul class="flex flex-col gap-4 text-sm uppercase">
-      <li><a href="Home.html">Home</a></li>
-      <li><a href="Men Page.html">Men</a></li>
-      <li><a href="Women Page.html">Women</a></li>
-      <li><a href="gift.html">Gifts</a></li>
-      <li><a href="Custom Page.html">Custom</a></li>
-      <li><a href="basket.html">Basket</a></li>
-       <li><a href="CustomPersonalize.html">CustomPersonalize</a></li>
-
-    </ul>
-  </div>
+    <div id="mobileMenu" class="fixed inset-0 bg-black/98 z-[110] flex flex-col items-center justify-center gap-6 xl:hidden">
+        <button id="closeBtn" class="absolute top-8 right-8 text-3xl font-light">✕</button>
+        <a href="Home.html" class="text-xl font-black uppercase">Home</a>
+        <a href="Men Page.html" class="text-xl font-black uppercase">Men</a>
+        <a href="Women Page.html" class="text-xl font-black uppercase text-purple-500">Women</a>
+        <a href="gift.html" class="text-xl font-black uppercase">Gifts</a>
+        <a href="Gift Page.html" class="text-xl font-black uppercase">Boxes</a>
+        <a href="Custom Page.html" class="text-xl font-black uppercase">Custom</a>
+        <a href="CustomPersonalize.html" class="text-xl font-black uppercase text-purple-400">Personalize</a>
+        <a href="Story Page.html" class="text-xl font-black uppercase">Story</a>
+        <a href="basket.html" class="bg-purple-600 px-10 py-4 rounded-full font-bold uppercase text-xs mt-4">Basket</a>
+    </div>
 </nav>
-<div class="h-24"></div>
-  <!-- HERO -->
-  <section class="min-h-[60vh] flex items-center section-bg">
-    <div class="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-      <div data-aos="fade-right">
-        <h1 class="text-5xl md:text-6xl font-extrabold mb-6"> Women <span class="text-purple-400">Collection</span></h1>
-        <p class="text-gray-300 text-lg md:text-xl mb-8 leading-relaxed">
-          اكتشفي أحدث تشكيلات الستات من Hoodies، T-Shirts، Jackets وكل القطع اللي تخلي ستايلك أنيق وجذاب.
-        </p>
-        <a href="#products" class="glow-btn text-lg inline-block">Shop Now</a>
-      </div>
-      <div class="flex justify-center" data-aos="fade-left">
-        <img src="wo.jpg" class="w-[350px] md:w-[450px] lg:w-[500px] floating-img drop-shadow-[0_30px_60px_rgba(0,0,0,0.8)] rounded-xl">
-      </div>
+
+<main class="max-w-7xl mx-auto px-6 pt-32 pb-20">
+    <div class="mb-12" data-aos="fade-right">
+        <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-tight">Bold & <br><span class="text-purple-500 italic">Graceful.</span></h1>
+        <p class="text-gray-400 mt-4 text-[10px] uppercase tracking-[0.4em]">The New Women's Collection</p>
     </div>
-  </section>
 
-  <!-- PRODUCTS GRID -->
-  <section id="products" class="py-24 max-w-7xl mx-auto px-6">
-    <h2 class="text-4xl text-center mb-16">Our Hoodies & Tops</h2>
-    <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
+        
+        <div class="product-card group" data-aos="fade-up">
+            <div class="relative aspect-[3/4] overflow-hidden rounded-[2rem] mb-4 glass p-1">
+                <img src="./img/wo.jpg" class="img-zoom w-full h-full object-cover rounded-[1.8rem] transition-transform duration-700" alt="Women Outfit">
+                <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <button class="add-cart-btn absolute bottom-4 left-4 p-3 rounded-full shadow-2xl add-to-basket-btn"
+                        data-name="Soft Lilac Hoodie" data-price="700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                </button>
+            </div>
+            <div class="px-2">
+                <h3 class="text-[10px] font-black uppercase tracking-widest text-gray-300">Soft Lilac Hoodie</h3>
+                <p class="text-purple-400 font-bold text-sm">700 EGP</p>
+            </div>
+        </div>
 
-      <!-- Product Template -->
-      <div class="bg-white/5 p-4 rounded-2xl text-center card-hover" data-aos="fade-up">
-        <img src="wom.jpg" class="mx-auto w-full h-64 object-cover rounded-xl mb-4">
-        <h3 class="text-xl font-semibold mb-2">Pink Hoodie</h3>
-        <p class="text-gray-400 mb-3">ستايل أنيق ومريح.</p>
-        <button class="glow-btn text-sm w-full add-to-basket" data-name="Pink Hoodie" data-price="300">Add to Basket</button>
-      </div>
-
-      <div class="bg-white/5 p-4 rounded-2xl text-center card-hover" data-aos="fade-up" data-aos-delay="100">
-        <img src="European And American Fashion New Casual Young….jpg" class="mx-auto w-full h-64 object-cover rounded-xl mb-4">
-        <h3 class="text-xl font-semibold mb-2">White Top</h3>
-        <p class="text-gray-400 mb-3">كلاسيك وبسيط لكل يوم.</p>
-        <button class="glow-btn text-sm w-full add-to-basket" data-name="White Top" data-price="250">Add to Basket</button>
-      </div>
-
-      <div class="bg-white/5 p-4 rounded-2xl text-center card-hover" data-aos="fade-up" data-aos-delay="200">
-        <img src="bla.jpg" class="mx-auto w-full h-64 object-cover rounded-xl mb-4">
-        <h3 class="text-xl font-semibold mb-2">Black Hoodie</h3>
-        <p class="text-gray-400 mb-3">مثالي للشتاء والمناسبات.</p>
-        <button class="glow-btn text-sm w-full add-to-basket" data-name="Black Hoodie" data-price="350">Add to Basket</button>
-      </div>
-
-      <div class="bg-white/5 p-4 rounded-2xl text-center card-hover" data-aos="fade-up" data-aos-delay="300">
-        <img src="red.jpg" class="mx-auto w-full h-64 object-cover rounded-xl mb-4">
-        <h3 class="text-xl font-semibold mb-2">Red Hoodie</h3>
-        <p class="text-gray-400 mb-3">ستايل شبابي وعصري.</p>
-        <button class="glow-btn text-sm w-full add-to-basket" data-name="Red Hoodie" data-price="400">Add to Basket</button>
-      </div>
+        <div class="product-card group" data-aos="fade-up" data-aos-delay="100">
+            <div class="relative aspect-[3/4] overflow-hidden rounded-[2rem] mb-4 glass p-1">
+                <img src="./img/wom.jpg" class="img-zoom w-full h-full object-cover rounded-[1.8rem] transition-transform duration-700" alt="Women Outfit">
+                <button class="add-cart-btn absolute bottom-4 left-4 p-3 rounded-full add-to-basket-btn"
+                        data-name="Elegant Joggers" data-price="600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                </button>
+            </div>
+            <div class="px-2">
+                <h3 class="text-[10px] font-black uppercase tracking-widest text-gray-300">Elegant Joggers</h3>
+                <p class="text-purple-400 font-bold text-sm">600 EGP</p>
+            </div>
+        </div>
 
     </div>
-  </section>
+</main>
 
-  <!-- FOOTER -->
-  <footer class="py-8 text-center text-gray-500 text-sm"> © 2026 NØVÊ – All Rights Reserved </footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ once: true });
 
-  <!-- Scripts -->
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>
-    AOS.init();
-    const menuBtn = document.getElementById("menuBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    menuBtn.onclick = function () { mobileMenu.classList.toggle("hidden"); };
+    // Navbar Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.onclick = () => mobileMenu.classList.add('active');
+    closeBtn.onclick = () => mobileMenu.classList.remove('active');
 
-    // Add to Basket
-    document.querySelectorAll(".add-to-basket").forEach(btn => {
-      btn.addEventListener("click", function () {
-        const name = this.dataset.name;
-        const price = parseInt(this.dataset.price);
-        let basket = JSON.parse(localStorage.getItem("basket") || "[]");
-        basket.push({ name, price, quantity: 1 });
-        localStorage.setItem("basket", JSON.stringify(basket));
-        alert(`${name} تم إضافته إلى السلة بسعر ${price} ج.م`);
-      });
+    // Basket Sync
+    function updateCartUI() {
+        const basket = JSON.parse(localStorage.getItem("basket") || "[]");
+        const count = document.getElementById("navCartCount");
+        if(count) count.textContent = basket.length;
+    }
+
+    document.querySelectorAll('.add-to-basket-btn').forEach(btn => {
+        btn.onclick = function() {
+            const name = this.dataset.name;
+            const price = parseInt(this.dataset.price);
+            let basket = JSON.parse(localStorage.getItem("basket") || "[]");
+            basket.push({ name, price, quantity: 1, image: 'women-thumb.jpg' });
+            localStorage.setItem("basket", JSON.stringify(basket));
+            updateCartUI();
+            alert("Added to your basket! ✨");
+        }
     });
-  </script>
+
+    updateCartUI();
+</script>
 </body>
 </html>

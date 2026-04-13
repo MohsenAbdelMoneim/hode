@@ -1,175 +1,142 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NØVÊ – Our Story</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØVÊ | Our Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap');
+        
+        body { 
+            background: #050505; 
+            color: white; 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-image: radial-gradient(circle at top right, #1e1b4b, transparent), radial-gradient(circle at bottom left, #2e1065, transparent);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
 
-<!-- Tailwind -->
-<script src="https://cdn.tailwindcss.com"></script>
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
 
-<!-- AOS Animation -->
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+        /* Mobile Menu */
+        #mobileMenu.active { transform: translateX(0); opacity: 1; }
+        #mobileMenu { transform: translateX(100%); opacity: 0; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
 
-<style>
-body{
-  background:#0b0b0b;
-  color:white;
-  font-family: Arial, sans-serif;
-}
+        .story-text {
+            line-height: 1.8;
+            letter-spacing: 0.02em;
+        }
 
-.glow-btn{
-  background: linear-gradient(90deg,#7c3aed,#9333ea);
-  padding:14px 36px;
-  border-radius:999px;
-  font-weight:600;
-  transition:.4s;
-}
-.glow-btn:hover{
-  box-shadow:0 0 30px rgba(147,51,234,.8);
-  transform:translateY(-3px);
-}
-
-/* Floating Animations */
-.floating-img{
-  animation: float 6s ease-in-out infinite;
-}
-@keyframes float{
-  0%{transform:translateY(0)}
-  50%{transform:translateY(-20px)}
-  100%{transform:translateY(0)}
-}
-
-/* Cards */
-.card-hover{
-  transition:.4s;
-}
-.card-hover:hover{
-  transform:translateY(-10px);
-  box-shadow:0 25px 50px rgba(255,255,255,.08);
-}
-
-/* Section Background Effects */
-.section-bg{
-  position:relative;
-}
-.section-bg::before{
-  content:"";
-  position:absolute;
-  top:-50px; left:-50px;
-  width:400px; height:400px;
-  background:linear-gradient(135deg,#9333ea,#7c3aed);
-  filter:blur(150px);
-  z-index:0;
-}
-.section-bg::after{
-  content:"";
-  position:absolute;
-  bottom:-50px; right:-50px;
-  width:400px; height:400px;
-  background:linear-gradient(135deg,#7c3aed,#9333ea);
-  filter:blur(150px);
-  z-index:0;
-}
-</style>
+        .glow-btn {
+            background: linear-gradient(90deg, #7c3aed, #9333ea);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
+        }
+    </style>
 </head>
-<body>
+<body class="min-h-screen">
 
-<nav class="fixed w-full top-0 z-50 bg-black/80 backdrop-blur-md">
-  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-    <a href="Home.html" class="text-3xl font-bold tracking-widest">NØVÊ<span class="text-purple-400 ml-2">Style</span></a>
-    <ul class="hidden md:flex gap-6 text-sm uppercase tracking-wide">
-           <li><a href="Home.html" class="hover:text-purple-400">Home</a></li>
-      <li><a href="Men Page.html" class="hover:text-purple-400">Men</a></li>
-      <li><a href="Women Page.html" class="hover:text-purple-400">Women</a></li>
-      <li><a href="gift.html" class="hover:text-purple-400">Gifts</a></li>
-      <li><a href="Custom Page.html" class="hover:text-purple-400">Custom Page</a></li>
-      <li><a href="CustomPersonalize.html" class="hover:text-purple-400">CustomPersonalize</a></li>
-      <li><a href="Gift Page.html" class="hover:text-purple-400">Gift Boxes
-</a></li>
-      <li><a href="Story Page.html" class="hover:text-purple-400">Gift Page</a></li>
-      <li><a href="basket.html" class="hover:text-purple-400">Basket</a></li>
+<nav class="fixed w-full top-0 z-[100] glass">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center text-right">
+        <a href="Home.html" class="text-2xl font-black tracking-[0.3em] uppercase transition-transform hover:scale-105">
+            NØVÊ<span class="text-purple-500">Style</span>
+        </a>
 
-    </ul>
-    <button id="menuBtn" class="md:hidden text-3xl">☰</button>
-  </div>
-  <div id="mobileMenu" class="hidden bg-black/95 px-6 pb-6">
-    <ul class="flex flex-col gap-4 text-sm uppercase">
-      <li><a href="Home.html">Home</a></li>
-      <li><a href="Men Page.html">Men</a></li>
-      <li><a href="Women Page.html">Women</a></li>
-      <li><a href="gift.html">Gifts</a></li>
-      <li><a href="Custom Page.html">Custom</a></li>
-      <li><a href="basket.html">Basket</a></li>
-       <li><a href="CustomPersonalize.html">CustomPersonalize</a></li>
+        <ul class="hidden xl:flex items-center gap-4">
+            <li><a href="Home.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Home</a></li>
+            <li><a href="Men Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Men</a></li>
+            <li><a href="Women Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Women</a></li>
+            <li><a href="gift.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Gifts</a></li>
+            <li><a href="Gift Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Boxes</a></li>
+            <li><a href="Custom Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Custom</a></li>
+            <li><a href="CustomPersonalize.html" class="text-[9px] font-black uppercase tracking-widest text-purple-400 hover:text-white transition">Personalize</a></li>
+            <li><a href="Story Page.html" class="text-[9px] font-black uppercase tracking-widest text-white border-b border-purple-500">Story</a></li>
+            <li>
+                <a href="basket.html" class="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-full border border-purple-500/30">
+                    <span class="text-[9px] font-black uppercase tracking-widest text-white">Basket</span>
+                    <span id="navCartCount" class="bg-purple-600 text-white text-[9px] px-2 py-0.5 rounded-full">0</span>
+                </a>
+            </li>
+        </ul>
 
-    </ul>
-  </div>
+        <button id="menuBtn" class="xl:hidden text-2xl">☰</button>
+    </div>
+
+    <div id="mobileMenu" class="fixed inset-0 bg-black/98 z-[110] flex flex-col items-center justify-center gap-6 xl:hidden">
+        <button id="closeBtn" class="absolute top-8 right-8 text-3xl font-light">✕</button>
+        <a href="Home.html" class="text-xl font-black uppercase">Home</a>
+        <a href="Men Page.html" class="text-xl font-black uppercase">Men</a>
+        <a href="Women Page.html" class="text-xl font-black uppercase">Women</a>
+        <a href="gift.html" class="text-xl font-black uppercase">Gifts</a>
+        <a href="Gift Page.html" class="text-xl font-black uppercase">Boxes</a>
+        <a href="Custom Page.html" class="text-xl font-black uppercase">Custom</a>
+        <a href="CustomPersonalize.html" class="text-xl font-black uppercase text-purple-400">Personalize</a>
+        <a href="Story Page.html" class="text-xl font-black uppercase text-purple-500">Story</a>
+        <a href="basket.html" class="glow-btn px-10 py-4 rounded-full font-bold uppercase text-xs mt-4">Basket</a>
+    </div>
 </nav>
-<div class="h-24"></div> <!-- spacer -->
-<!-- HERO / STORY -->
-<section class="min-h-[100vh] flex items-center section-bg">
-  <div class="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
 
-    <!-- Text -->
-    <div data-aos="fade-right">
-      <h1 class="text-6xl md:text-7xl font-extrabold mb-6">
-        Our <span class="text-purple-400">Story</span>
-      </h1>
-      <p class="text-gray-300 text-lg md:text-2xl mb-8 leading-relaxed">
-        NØVÊ مش مجرد براند… ده إحساس، أسلوب حياة، وهوية لكل واحد عايز يعبّر عن نفسه. كل قطعة عندنا معمولة عشان تحكي حكايتك وتخلي ستايلك فريد ومختلف.
-      </p>
-      <a href="man.html" class="glow-btn text-lg inline-block">Discover Collections</a>
+<main class="max-w-6xl mx-auto px-6 pt-40 pb-20">
+    <div class="grid lg:grid-cols-2 gap-20 items-center">
+        
+        <div data-aos="fade-right">
+            <h2 class="text-purple-500 text-xs font-black uppercase tracking-[0.5em] mb-4">Established 2024</h2>
+            <h1 class="text-6xl md:text-8xl font-black uppercase leading-none mb-8 tracking-tighter">Beyond <br> <span class="italic text-gray-500">Fashion.</span></h1>
+            
+            <div class="story-text space-y-6 text-gray-400 text-lg font-light leading-relaxed">
+                <p>في <span class="text-white font-bold">NØVÊ Style</span>، مش بس بنبيع لبس، إحنا بنقدم تجربة فريدة بتعبر عن شخصيتك. بدأت رحلتنا بشغف كبير للتصميم اللي بيجمع بين الفخامة والراحة.</p>
+                <p>كل قطعة عندنا بتمر بمراحل دقيقة من اختيار القماش لحد اللمسة الأخيرة من التطريز اليدوي، عشان نضمن إنك مش بس لابس قطعة شيك، لكن لابس جودة عالمية بصناعة مصرية.</p>
+                <p>هدفنا بسيط: إننا نكون البراند المفضل لكل واحد بيدور على "التميز" والاختلاف في كل خروجة.</p>
+            </div>
+
+            <div class="flex gap-8 mt-12 border-t border-white/5 pt-12">
+                <div>
+                    <h4 class="text-3xl font-black text-white leading-none tracking-tighter">100%</h4>
+                    <p class="text-[10px] uppercase text-gray-500 mt-2 tracking-widest">Premium Quality</p>
+                </div>
+                <div>
+                    <h4 class="text-3xl font-black text-white leading-none tracking-tighter">24/7</h4>
+                    <p class="text-[10px] uppercase text-gray-500 mt-2 tracking-widest">Customer Care</p>
+                </div>
+                <div>
+                    <h4 class="text-3xl font-black text-white leading-none tracking-tighter">Egypt</h4>
+                    <p class="text-[10px] uppercase text-gray-500 mt-2 tracking-widest">Handcrafted</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative" data-aos="zoom-in">
+            <div class="absolute -inset-10 bg-purple-600/10 blur-[100px] rounded-full"></div>
+            <div class="grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1074&auto=format&fit=crop" class="w-full h-80 object-cover rounded-[2rem] translate-y-10" alt="Work">
+                <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=1170&auto=format&fit=crop" class="w-full h-80 object-cover rounded-[2rem]" alt="Brand">
+            </div>
+        </div>
     </div>
-
-    <!-- Image -->
-    <div class="flex justify-center" data-aos="fade-left">
-      <img src="WhatsApp Image 2026-01-04 at 9.21.21 PM.jpeg"
-           class="w-[350px] md:w-[450px] lg:w-[500px] floating-img drop-shadow-[0_30px_60px_rgba(0,0,0,0.8)] rounded-xl">
-    </div>
-  </div>
-</section>
-
-
-<!-- TEAM / FEATURED -->
-<section class="py-24 max-w-7xl mx-auto px-6">
-  <h2 class="text-4xl text-center mb-16">Why NØVÊ?</h2>
-
-  <div class="grid md:grid-cols-3 gap-10">
-    <div class="bg-white/5 p-6 rounded-2xl text-center card-hover" data-aos="fade-up">
-      <img src="0df31358-c64a-4401-b5ee-9349a9c24535.jpg" class="mx-auto w-32 h-32 rounded-full mb-4">
-      <h3 class="text-xl font-semibold mb-2">High Quality</h3>
-      <p class="text-gray-400">كل قطعة مصنوعة بعناية لتدوم وتبقى فخمة.</p>
-    </div>
-
-    <div class="bg-white/5 p-6 rounded-2xl text-center card-hover" data-aos="fade-up" data-aos-delay="100">
-      <img src="6b973531-ca86-4d5e-b799-cbbf2fd174a6.jpg" class="mx-auto w-32 h-32 rounded-full mb-4">
-      <h3 class="text-xl font-semibold mb-2">Unique Style</h3>
-      <p class="text-gray-400">ستايل مميز يعكس شخصيتك وبيخليك مختلف عن الباقيين.</p>
-    </div>
-
-    <div class="bg-white/5 p-6 rounded-2xl text-center card-hover" data-aos="fade-up" data-aos-delay="200">
-      <img src="images1.jpg" class="mx-auto w-32 h-32 rounded-full mb-4">
-      <h3 class="text-xl font-semibold mb-2">Custom Prints</h3>
-      <p class="text-gray-400">اطبع اللي تحبه على أي قطعة من مجموعتنا.</p>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="py-8 text-center text-gray-500 text-sm">
-  © 2026 NØVÊ – All Rights Reserved
-</footer>
+</main>
 
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-AOS.init({ once:true, duration:900 });
+    AOS.init({ once: true, duration: 1200 });
 
-const menuBtn = document.getElementById("menuBtn");
-const mobileMenu = document.getElementById("mobileMenu");
-menuBtn.onclick = function(){
-  mobileMenu.classList.toggle("hidden");
-};
+    // Navbar & Cart Logic
+    const menuBtn = document.getElementById('menuBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.onclick = () => mobileMenu.classList.add('active');
+    closeBtn.onclick = () => mobileMenu.classList.remove('active');
+
+    function updateCartUI() {
+        const basket = JSON.parse(localStorage.getItem("basket") || "[]");
+        const count = document.getElementById("navCartCount");
+        if(count) count.textContent = basket.length;
+    }
+    updateCartUI();
 </script>
 </body>
 </html>

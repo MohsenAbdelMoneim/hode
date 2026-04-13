@@ -1,169 +1,226 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NØVÊ – Custom T-Shirt</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØVÊ | Custom Personalize</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap');
+        
+        body { 
+            background: #050505; 
+            color: white; 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-image: radial-gradient(circle at top right, #1e1b4b, transparent), radial-gradient(circle at bottom left, #2e1065, transparent);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
 
-<!-- Tailwind -->
-<script src="https://cdn.tailwindcss.com"></script>
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
 
-<!-- AOS Animation -->
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+        /* Mobile Menu */
+        #mobileMenu.active { transform: translateX(0); opacity: 1; }
+        #mobileMenu { transform: translateX(100%); opacity: 0; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
 
-<style>
-body{
-  background:#0b0b0b;
-  color:white;
-  font-family: Arial, sans-serif;
-}
+        .input-field {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+        .input-field:focus {
+            border-color: #a855f7;
+            background: rgba(255, 255, 255, 0.08);
+            outline: none;
+        }
 
-.glow-btn{
-  background: linear-gradient(90deg,#7c3aed,#9333ea);
-  padding:14px 36px;
-  border-radius:999px;
-  font-weight:600;
-  transition:.4s;
-}
-.glow-btn:hover{
-  box-shadow:0 0 30px rgba(147,51,234,.8);
-  transform:translateY(-3px);
-}
+        .glow-btn {
+            background: linear-gradient(90deg, #7c3aed, #9333ea);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
+        }
 
-/* Floating Animations */
-.floating-img{
-  animation: float 6s ease-in-out infinite;
-}
-@keyframes float{
-  0%{transform:translateY(0)}
-  50%{transform:translateY(-20px)}
-  100%{transform:translateY(0)}
-}
-
-/* Cards */
-.card-hover{
-  transition:.4s;
-}
-.card-hover:hover{
-  transform:translateY(-10px);
-  box-shadow:0 25px 50px rgba(255,255,255,.08);
-}
-
-/* Preview overlay */
-#colorOverlay{
-  mix-blend-mode: multiply;
-  opacity:0.8;
-}
-</style>
+        .personalize-preview {
+            text-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+        }
+    </style>
 </head>
-<body>
+<body class="min-h-screen">
 
-<!-- NAVBAR -->
-<nav class="fixed w-full top-0 z-50 bg-black/80 backdrop-blur-md">
-  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-    <a href="Home.html" class="text-3xl font-bold tracking-widest">NØVÊ<span class="text-purple-400 ml-2">Style</span></a>
-    <ul class="hidden md:flex gap-8 text-sm uppercase tracking-wide">
-         <li><a href="Home.html" class="hover:text-purple-400">Home</a></li>
-      <li><a href="Men Page.html" class="hover:text-purple-400">Men</a></li>
-      <li><a href="Women Page.html" class="hover:text-purple-400">Women</a></li>
-      <li><a href="gift.html" class="hover:text-purple-400">Gifts</a></li>
-      <li><a href="Custom Page.html" class="hover:text-purple-400">Custom Page</a></li>
-      <li><a href="CustomPersonalize.html" class="hover:text-purple-400">CustomPersonalize</a></li>
-      <li><a href="Gift Page.html" class="hover:text-purple-400">Gift Boxes
-</a></li>
-      <li><a href="Story Page.html" class="hover:text-purple-400">Gift Page</a></li>
-      <li><a href="basket.html" class="hover:text-purple-400">Basket</a></li>
+<nav class="fixed w-full top-0 z-[100] glass">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+        <a href="Home.html" class="text-2xl font-black tracking-[0.3em] uppercase transition-transform hover:scale-105">
+            NØVÊ<span class="text-purple-500">Style</span>
+        </a>
 
-    </ul>
-    <button id="menuBtn" class="md:hidden text-3xl">☰</button>
-  </div>
-  <div id="mobileMenu" class="hidden bg-black/95 px-6 pb-6">
-    <ul class="flex flex-col gap-4 text-sm uppercase">
-      <li><a href="Home.html">Home</a></li>
-      <li><a href="man.html">Men</a></li>
-      <li><a href="woman.html">Women</a></li>
-      <li><a href="gift.html">Gifts</a></li>
-      <li><a href="custom.html">Custom</a></li>
-      <li><a href="basket.html">Basket</a></li>
-    </ul>
-  </div>
+        <ul class="hidden xl:flex items-center gap-4">
+            <li><a href="Home.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Home</a></li>
+            <li><a href="Men Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Men</a></li>
+            <li><a href="Women Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Women</a></li>
+            <li><a href="gift.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Gifts</a></li>
+            <li><a href="Gift Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Boxes</a></li>
+            <li><a href="Custom Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Custom</a></li>
+            <li><a href="CustomPersonalize.html" class="text-[9px] font-black uppercase tracking-widest text-white border-b border-purple-500">Personalize</a></li>
+            <li><a href="Story Page.html" class="text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition">Story</a></li>
+            <li>
+                <a href="basket.html" class="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-full border border-purple-500/30">
+                    <span class="text-[9px] font-black uppercase tracking-widest">Basket</span>
+                    <span id="navCartCount" class="bg-purple-600 text-white text-[9px] px-2 py-0.5 rounded-full">0</span>
+                </a>
+            </li>
+        </ul>
+
+        <button id="menuBtn" class="xl:hidden text-2xl">☰</button>
+    </div>
+
+    <div id="mobileMenu" class="fixed inset-0 bg-black/98 z-[110] flex flex-col items-center justify-center gap-5 xl:hidden">
+        <button id="closeBtn" class="absolute top-8 right-8 text-3xl font-light">✕</button>
+        <a href="Home.html" class="text-xl font-black uppercase">Home</a>
+        <a href="Men Page.html" class="text-xl font-black uppercase">Men</a>
+        <a href="Women Page.html" class="text-xl font-black uppercase">Women</a>
+        <a href="gift.html" class="text-xl font-black uppercase">Gifts</a>
+        <a href="Gift Page.html" class="text-xl font-black uppercase">Boxes</a>
+        <a href="Custom Page.html" class="text-xl font-black uppercase">Custom Request</a>
+        <a href="CustomPersonalize.html" class="text-xl font-black uppercase text-purple-500">Personalize</a>
+        <a href="Story Page.html" class="text-xl font-black uppercase text-gray-500">Our Story</a>
+        <a href="basket.html" class="glow-btn px-10 py-4 rounded-full font-bold uppercase text-xs mt-4">Basket</a>
+    </div>
 </nav>
-<div class="h-24"></div> <!-- spacer -->
 
-<!-- CUSTOM SECTION -->
-<section class="py-24 max-w-7xl mx-auto px-6">
-  <h2 class="text-4xl text-center mb-16">Customize Your T-Shirt</h2>
+<main class="max-w-7xl mx-auto px-6 pt-32 pb-20">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+        
+        <div class="relative order-2 lg:order-1" data-aos="fade-left">
+            <div class="absolute -inset-10 bg-purple-600/10 blur-[100px] rounded-full"></div>
+            <div class="relative glass rounded-[3rem] p-4 border-white/5">
+                <img id="baseImage" src="img/bla.jpg" class="w-full h-[500px] object-cover rounded-[2.5rem] opacity-50 transition-opacity duration-500" alt="Preview">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <p id="textPreview" class="personalize-preview text-4xl md:text-6xl font-black uppercase tracking-tighter text-white/90"></p>
+                </div>
+            </div>
+            <div class="flex gap-4 mt-6 justify-center">
+                <p class="text-[10px] uppercase tracking-widest text-gray-500">Live Personalization Preview</p>
+            </div>
+        </div>
 
-  <div class="grid md:grid-cols-2 gap-12">
+        <div class="order-1 lg:order-2" data-aos="fade-right">
+            <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tighter uppercase leading-tight">Make It <br><span class="text-purple-500 italic">Personal.</span></h1>
+            <p class="text-gray-400 text-lg mb-10 leading-relaxed">أضف لمستك الخاصة.. اسمك، تاريخ ميلادك، أو شعارك المفضل على منتجاتنا بأفضل تطريز أو طباعة.</p>
 
-    <!-- Controls -->
-    <div class="flex flex-col gap-6" data-aos="fade-right">
-      <label>
-        Product Image:
-        <select id="productSelect" class="w-full p-3 rounded-xl bg-white/10 text-white">
-          <option value="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=80">White T-Shirt</option>
-          <option value="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=80">Black T-Shirt</option>
-        </select>
-      </label>
+            <form class="space-y-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-purple-400">المنتج</label>
+                        <select id="prodType" class="input-field p-4 rounded-2xl text-xs appearance-none">
+                            <option value="Hoodie">Hoodie</option>
+                            <option value="T-Shirt">T-Shirt</option>
+                            <option value="Sweatshirt">Sweatshirt</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-purple-400">اللون</label>
+                        <select id="prodColor" class="input-field p-4 rounded-2xl text-xs">
+                            <option value="Black">Black</option>
+                            <option value="White">White</option>
+                            <option value="Navy">Navy Blue</option>
+                        </select>
+                    </div>
+                </div>
 
-      <label>
-        Custom Text:
-        <input type="text" id="customText" placeholder="اكتب هنا" class="w-full p-3 rounded-xl bg-white/10 text-white">
-      </label>
+                <div class="flex flex-col gap-2">
+                    <label class="text-[10px] uppercase font-black tracking-widest text-purple-400">النص المطلوب (اسم أو حرف)</label>
+                    <input type="text" id="customText" maxlength="15" placeholder="أدخل النص هنا..." class="input-field p-5 rounded-2xl text-sm font-bold tracking-widest uppercase">
+                </div>
 
-      <label>
-        Text Color:
-        <input type="color" id="textColor" value="#ffffff" class="w-full h-10 p-1 rounded-xl">
-      </label>
+                <div class="flex flex-col gap-2">
+                    <label class="text-[10px] uppercase font-black tracking-widest text-purple-400">لون التطريز/الطباعة</label>
+                    <div class="flex gap-4 mt-2">
+                        <button type="button" onclick="changeTextColor('white')" class="w-8 h-8 rounded-full bg-white border-2 border-transparent hover:border-purple-500 transition"></button>
+                        <button type="button" onclick="changeTextColor('#a855f7')" class="w-8 h-8 rounded-full bg-purple-500 border-2 border-transparent hover:border-white transition"></button>
+                        <button type="button" onclick="changeTextColor('gold')" class="w-8 h-8 rounded-full bg-yellow-500 border-2 border-transparent hover:border-white transition"></button>
+                    </div>
+                </div>
 
-      <label>
-        T-Shirt Color:
-        <input type="color" id="shirtColor" value="#ffffff" class="w-full h-10 p-1 rounded-xl">
-      </label>
-
-      <button onclick="updatePreview()" class="glow-btn mt-4">Update Preview</button>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6">
+                    <button type="button" id="addToBasket" class="glow-btn py-5 rounded-2xl font-black uppercase tracking-widest text-[10px]">Add To Basket</button>
+                    <button type="button" id="orderWhatsApp" class="border border-white/10 hover:bg-white/5 py-5 rounded-2xl font-black uppercase tracking-widest text-[10px] transition-all">Quick Order</button>
+                </div>
+            </form>
+        </div>
     </div>
-
-    <!-- Preview -->
-    <div class="bg-white/5 p-6 rounded-2xl flex flex-col items-center card-hover" data-aos="fade-up">
-      <h3 class="text-xl font-semibold mb-4">Preview</h3>
-      <div class="relative w-full max-w-sm">
-        <img id="preview" src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=80" alt="Preview" class="w-full rounded-xl">
-        <div id="colorOverlay" class="absolute top-0 left-0 w-full h-full rounded-xl pointer-events-none"></div>
-        <span id="previewText" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white text-xl font-bold"></span>
-      </div>
-      <p class="text-gray-400 mt-4 text-center">هتظهر هنا النتيجة النهائية لتصميمك.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="py-8 text-center text-gray-500 text-sm">
-  © 2026 NØVÊ – All Rights Reserved
-</footer>
+</main>
 
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-AOS.init({ once:true, duration:900 });
+    AOS.init({ once: true, duration: 1000 });
 
-const menuBtn = document.getElementById("menuBtn");
-const mobileMenu = document.getElementById("mobileMenu");
-menuBtn.onclick = function(){
-  mobileMenu.classList.toggle("hidden");
-};
+    // Navbar Logic
+    const menuBtn = document.getElementById('menuBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.onclick = () => mobileMenu.classList.add('active');
+    closeBtn.onclick = () => mobileMenu.classList.remove('active');
 
-function updatePreview() {
-  const imgSrc = document.getElementById("productSelect").value;
-  const text = document.getElementById("customText").value;
-  const color = document.getElementById("textColor").value;
-  const shirtColor = document.getElementById("shirtColor").value;
+    // Live Preview Logic
+    const customInput = document.getElementById('customText');
+    const textPreview = document.getElementById('textPreview');
+    
+    customInput.addEventListener('input', (e) => {
+        textPreview.textContent = e.target.value;
+    });
 
-  document.getElementById("preview").src = imgSrc;
-  document.getElementById("previewText").textContent = text;
-  document.getElementById("previewText").style.color = color;
-  document.getElementById("colorOverlay").style.backgroundColor = shirtColor;
-}
+    function changeTextColor(color) {
+        textPreview.style.color = color;
+        textPreview.style.textShadow = `0 0 20px ${color}80`;
+    }
+
+    // Basket Logic
+    function updateCartUI() {
+        const basket = JSON.parse(localStorage.getItem("basket") || "[]");
+        document.getElementById("navCartCount").textContent = basket.length;
+    }
+
+    document.getElementById("addToBasket").addEventListener("click", function() {
+        const text = customInput.value;
+        const type = document.getElementById("prodType").value;
+        if(!text) return alert("من فضلك اكتب النص اللي عايز تضيفه!");
+
+        const product = {
+            name: `Personalized ${type} (${text})`,
+            price: 450, // سعر افتراضي للتخصيص
+            image: 'wom.jpg',
+            quantity: 1
+        };
+
+        let basket = JSON.parse(localStorage.getItem("basket") || "[]");
+        basket.push(product);
+        localStorage.setItem("basket", JSON.stringify(basket));
+        updateCartUI();
+        alert("تمت الإضافة للسلة بنجاح! ✅");
+    });
+
+    document.getElementById("orderWhatsApp").addEventListener("click", function() {
+        const text = customInput.value;
+        const type = document.getElementById("prodType").value;
+        const color = document.getElementById("prodColor").value;
+
+        if(!text) return alert("من فضلك اكتب النص أولاً!");
+
+        let message = `💎 *New Personalization Request*%0A`;
+        message += `Product: ${type}%0A`;
+        message += `Base Color: ${color}%0A`;
+        message += `*Custom Text: ${text}*%0A`;
+        message += `---------------------------%0A`;
+        message += `محتاج أعرف التكلفة وميعاد التسليم!`;
+
+        window.open(`https://wa.me/201096295395?text=${message}`, "_blank");
+    });
+
+    updateCartUI();
 </script>
 </body>
 </html>
